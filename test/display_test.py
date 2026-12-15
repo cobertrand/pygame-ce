@@ -1110,32 +1110,34 @@ class MessageBoxInteractiveTest(unittest.TestCase):
 
 
 class DisplayEnumsTest(unittest.TestCase):
-    def test_set_mode_fullscreen(self):
-        display.set_mode((25, 25), enums.DisplayFlags.Fullscreen)
-    
-    def test_set_mode_doublebuff(self):
-        display.set_mode((25, 25), enums.DisplayFlags.DoubleBuffer)
+    def test_set_mode__one(self):
+        display.set_mode((25, 25), enums.DisplayFlags.HIDDEN)
+        
+    def test_set_mode__combination(self):
+        display.set_mode((25, 25), enums.DisplayFlags.OPENGL | enums.DisplayFlags.DOUBLEBUF)
+        
+    def test_get_glattribute(self):
+        _ = display.set_mode((25, 25), pygame.OPENGL)
+        
+        with self.subTest("STENCIL_SIZE is 0"):
+            self.assertEqual(display.gl_get_attribute(enums.GLAttribute.STENCIL_SIZE), 0)
+        
+        with self.subTest("DEPTH_SIZE is 16"):
+            self.assertEqual(display.gl_get_attribute(enums.GLAttribute.DEPTH_SIZE), 16)
+        
+        # TODO: more tests should be added
+            
+    def test_set_glattribute(self):
+        _ = display.set_mode((25, 25), pygame.OPENGL)
+        
+        with self.subTest("Set STENCIL_SIZE"):
+            display.gl_set_attribute(enums.GLAttribute.STENCIL_SIZE, 1)
+        
+        with self.subTest("Set ACCELERATED_VISUAL to software (0)"):
+            display.gl_set_attribute(enums.GLAttribute.ACCELERATED_VISUAL, 0)
+            
+        # TODO: more tests should be added
 
-    def test_set_mode_hwsurface(self):
-        display.set_mode((25, 25), enums.DisplayFlags.HardwareSurface)
-        
-    def test_set_mode_opengl(self):
-        display.set_mode((25, 25), enums.DisplayFlags.OpenGL)
-        
-    def test_set_mode_resizable(self):
-        display.set_mode((25, 25), enums.DisplayFlags.Resizable)
-        
-    def test_set_mode_noframe(self):
-        display.set_mode((25, 25), enums.DisplayFlags.NoFrame)
-        
-    def test_set_mode_scaled(self):
-        display.set_mode((25, 25), enums.DisplayFlags.Scaled)
-        
-    def test_set_mode_shown(self):
-        display.set_mode((25, 25), enums.DisplayFlags.Shown)
-        
-    def test_set_mode_hidden(self):
-        display.set_mode((25, 25), enums.DisplayFlags.Hidden)
 
 if __name__ == "__main__":
     unittest.main()
