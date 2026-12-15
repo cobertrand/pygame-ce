@@ -19,6 +19,7 @@ python_sources = files(
     'sysfont.py',
     'typing.py',
     'version.py',
+    'enums.py',
 )
 py.install_sources(python_sources, subdir: pg)
 

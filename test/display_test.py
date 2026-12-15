@@ -6,6 +6,7 @@ import unittest
 import pygame
 import pygame.transform
 from pygame import display
+from pygame import enums
 from pygame.tests.test_utils import question
 
 pygame.display.init()
@@ -1106,6 +1107,14 @@ class MessageBoxInteractiveTest(unittest.TestCase):
         pygame.display.message_box(
             "Test", "Just close this messagebox", parent_window=None
         )
+
+
+class DisplayEnumsTest(unittest.TestCase):
+    def test_set_mode_fullscreen(self):
+        display.set_mode((25, 25), enums.DisplayFlags.Fullscreen)
+    
+    def test_set_mode_doublebuff(self):
+        display.set_mode((25, 25), enums.DisplayFlags.DoubleBuffer)
 
 
 if __name__ == "__main__":

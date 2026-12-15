@@ -384,6 +384,11 @@ try:
     import pygame.typing
 except (ImportError, OSError):
     typing = MissingModule("typing", urgent=0)
+    
+try:
+    import pygame.enums
+except (ImportError, OSError):
+    enums = MissingModule("enums", urgent=0)
 
 
 # there's also a couple "internal" modules not needed

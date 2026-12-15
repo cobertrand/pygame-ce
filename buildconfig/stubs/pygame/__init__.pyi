@@ -40,6 +40,7 @@ from . import (
     geometry as geometry,
     window as window,
     typing as typing,
+    enums as enums
 )
 
 from .rect import Rect as Rect, FRect as FRect
