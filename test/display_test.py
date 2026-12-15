@@ -1116,6 +1116,26 @@ class DisplayEnumsTest(unittest.TestCase):
     def test_set_mode_doublebuff(self):
         display.set_mode((25, 25), enums.DisplayFlags.DoubleBuffer)
 
+    def test_set_mode_hwsurface(self):
+        display.set_mode((25, 25), enums.DisplayFlags.HardwareSurface)
+        
+    def test_set_mode_opengl(self):
+        display.set_mode((25, 25), enums.DisplayFlags.OpenGL)
+        
+    def test_set_mode_resizable(self):
+        display.set_mode((25, 25), enums.DisplayFlags.Resizable)
+        
+    def test_set_mode_noframe(self):
+        display.set_mode((25, 25), enums.DisplayFlags.NoFrame)
+        
+    def test_set_mode_scaled(self):
+        display.set_mode((25, 25), enums.DisplayFlags.Scaled)
+        
+    def test_set_mode_shown(self):
+        display.set_mode((25, 25), enums.DisplayFlags.Shown)
+        
+    def test_set_mode_hidden(self):
+        display.set_mode((25, 25), enums.DisplayFlags.Hidden)
 
 if __name__ == "__main__":
     unittest.main()
