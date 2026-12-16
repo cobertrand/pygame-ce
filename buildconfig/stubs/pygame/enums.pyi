@@ -1,3 +1,9 @@
+"""
+This module features enum versions of common constants in pygame.
+These are optional to use, and `pygame.enums.DisplayFlags.FULLSCREEN` works exactly the same
+as `pygame.FULLSCREEN`.
+"""
+
 from enum import IntEnum, IntFlag
 
 class DisplayFlags(IntFlag):
