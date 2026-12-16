@@ -66,6 +66,7 @@ from pygame.typing import (
     SequenceLike,
 )
 from typing_extensions import deprecated  # added in 3.13
+from pygame.enums import DisplayFlags, GLAttribute
 
 class _VidInfo:
     @property
@@ -156,7 +157,7 @@ def get_init() -> bool:
 
 def set_mode(
     size: Point = (0, 0),
-    flags: int = 0,
+    flags: DisplayFlags | int = 0,
     depth: int = 0,
     display: int = 0,
     vsync: int = 0,
@@ -483,7 +484,7 @@ def mode_ok(
     .. versionchangedold:: 1.9.5 ``display`` argument added
     """
 
-def gl_get_attribute(flag: int, /) -> int:
+def gl_get_attribute(flag: GLAttribute | int, /) -> int:
     """Get the value for an OpenGL flag for the current display.
 
     After calling ``pygame.display.set_mode()`` with the ``pygame.OPENGL`` flag,
@@ -491,7 +492,7 @@ def gl_get_attribute(flag: int, /) -> int:
     ``pygame.display.gl_set_attribute()`` for a list of valid flags.
     """
 
-def gl_set_attribute(flag: int, value: int, /) -> None:
+def gl_set_attribute(flag: GLAttribute | int, value: int, /) -> None:
     """Request an OpenGL display attribute for the display mode.
 
     When calling ``pygame.display.set_mode()`` with the ``pygame.OPENGL`` flag,
